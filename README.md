@@ -1,61 +1,79 @@
-# REST API with Express
+# REST API using Node.js and Express
 
-A simple REST API built with Node.js and Express. It exposes the four standard
-operations (GET, POST, PUT, DELETE) over one resource: **books**. Data is JSON in
-and JSON out, and missing records return correct status codes.
+## Project Description
+This project is a simple REST API built using Node.js and Express.js to perform CRUD (Create, Read, Update, Delete) operations on books.
 
-## How to run
+The API stores book details in an in-memory array.
 
-```bash
-npm install
-npm start
+## Technologies Used
+- Node.js
+- Express.js
+- JavaScript
+
+## Features
+- **GET /books** – Retrieve all books.
+- **GET /books/:id** – Retrieve a book by ID.
+- **POST /books** – Add a new book.
+- **PUT /books/:id** – Update an existing book.
+- **DELETE /books/:id** – Delete a book by ID.
+- Input validation and error handling.
+
+## Installation and Setup
+
+1. Clone the repository:
+
+   ```bash
+   git clone YOUR_GITHUB_REPOSITORY_URL
+   ```
+
+2. Navigate to the project folder:
+
+   ```bash
+   cd rest-api-express
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the server:
+
+   ```bash
+   node server.js
+   ```
+
+5. Open the API:
+
+   ```text
+   http://localhost:3000
+   ```
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /books | Get all books |
+| GET | /books/:id | Get a book by ID |
+| POST | /books | Add a new book |
+| PUT | /books/:id | Update a book |
+| DELETE | /books/:id | Delete a book |
+
+## Sample Book Data
+
+```json
+{
+  "title": "Clean Code",
+  "author": "Robert C. Martin"
+}
 ```
 
-The server starts at `http://localhost:3000`.
+## Testing
+The API endpoints were tested using PowerShell REST requests.
 
-## Endpoints
+## Note
+This project uses in-memory storage. Book data resets whenever the server restarts.
 
-| Method | Route        | Description        | Success | Errors        |
-|--------|--------------|--------------------|---------|---------------|
-| GET    | /books       | List all books     | 200     |               |
-| GET    | /books/:id   | Get one book       | 200     | 404           |
-| POST   | /books       | Create a book      | 201     | 400           |
-| PUT    | /books/:id   | Update a book      | 200     | 400, 404      |
-| DELETE | /books/:id   | Delete a book      | 200     | 404           |
-
-A book looks like: `{ "id": 1, "title": "Clean Code", "author": "Robert C. Martin" }`
-
-## Try it with curl
-
-```bash
-# List all
-curl http://localhost:3000/books
-
-# Get one
-curl http://localhost:3000/books/1
-
-# Create
-curl -X POST http://localhost:3000/books \
-  -H "Content-Type: application/json" \
-  -d '{"title":"Refactoring","author":"Martin Fowler"}'
-
-# Update
-curl -X PUT http://localhost:3000/books/1 \
-  -H "Content-Type: application/json" \
-  -d '{"title":"Clean Code (2nd ed)","author":"Robert C. Martin"}'
-
-# Delete
-curl -X DELETE http://localhost:3000/books/1
-
-# Missing record -> 404
-curl -i http://localhost:3000/books/999
-```
-
-## Decisions I made
-
-- **In-memory storage:** the task only asks for an API, so books are kept in an
-  array. Data resets when the server restarts. A database comes in the next task.
-- **Validation:** `title` and `author` are required strings; otherwise the API
-  returns `400`.
-- **Status codes:** `201` for created, `404` for missing records, `400` for bad
-  input or invalid JSON.
+## Author
+Your Name
